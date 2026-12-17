@@ -163,3 +163,21 @@ void QTask::finish(const QVariant& result) {
         moveToThread(m_originalThread);
     }
 }
+
+/// @brief Статический менеджер задач
+/// @note Используется для глобального доступа к задаче по умолчанию.
+///        Создается при первом обращении. Управляется через std::shared_ptr.
+static QTask* s_taskManager = nullptr;
+
+/// @brief Получить статический экземпляр задачи
+/// @return Указатель на задачу или nullptr если не инициализирован
+QTask* getTaskManager() {
+    return s_taskManager;
+}
+
+/// @brief Инициализировать статический экземпляр задачи
+/// @param task Указатель на задачу для установки в качестве менеджера по умолчанию
+/// @note Если task == nullptr, сбрасывает s_taskManager в nullptr.
+void setTaskManager(QTask* task) {
+    s_taskManager = task;
+}

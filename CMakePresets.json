@@ -1,0 +1,100 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 16, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "debug",
+      "displayName": "Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BUILD_TESTS": "ON",
+        "BUILD_EXAMPLES": "ON",
+        "BUILD_DOCS": "ON"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BUILD_TESTS": "OFF",
+        "BUILD_EXAMPLES": "OFF",
+        "BUILD_DOCS": "OFF"
+      }
+    },
+    {
+      "name": "ci-asan",
+      "displayName": "CI with ASan",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/ci-asan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BUILD_TESTS": "ON",
+        "BUILD_EXAMPLES": "OFF",
+        "SANITIZE": "address"
+      }
+    },
+    {
+      "name": "ci-tsan",
+      "displayName": "CI with TSan",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/ci-tsan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BUILD_TESTS": "ON",
+        "BUILD_EXAMPLES": "OFF",
+        "SANITIZE": "thread"
+      }
+    },
+    {
+      "name": "ci-ubsan",
+      "displayName": "CI with UBSan",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/ci-ubsan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BUILD_TESTS": "ON",
+        "BUILD_EXAMPLES": "OFF",
+        "SANITIZE": "undefined"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug", "configurePreset": "debug" },
+    { "name": "release", "configurePreset": "release" },
+    { "name": "ci-asan", "configurePreset": "ci-asan" },
+    { "name": "ci-tsan", "configurePreset": "ci-tsan" },
+    { "name": "ci-ubsan", "configurePreset": "ci-ubsan" }
+  ],
+  "testPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "ci-asan",
+      "configurePreset": "ci-asan",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "ci-tsan",
+      "configurePreset": "ci-tsan",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "ci-ubsan",
+      "configurePreset": "ci-ubsan",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

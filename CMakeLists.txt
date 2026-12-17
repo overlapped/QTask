@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(QTask VERSION 1.1.0 LANGUAGES CXX)
+project(QTask VERSION 1.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,6 +16,7 @@ option(BUILD_SHARED_LIBS "Build shared libraries" ON)
 option(BUILD_TESTS "Build tests" OFF)
 option(BUILD_EXAMPLES "Build examples" OFF)
 option(BUILD_COROUTINES "Build coroutine support" OFF)
+option(BUILD_DOCS "Build Doxygen documentation" OFF)
 
 if(BUILD_COROUTINES)
     include(CheckCXXCompilerFlag)
@@ -89,6 +90,36 @@ set_target_properties(QTask PROPERTIES
     VERSION ${PROJECT_VERSION}
     SOVERSION ${PROJECT_VERSION_MAJOR}
 )
+
+# Doxygen documentation target
+if(BUILD_DOCS)
+    find_package(Doxygen)
+    if(DOXYGEN_FOUND)
+        set(DOXYGEN_PROJECT_NAME "QTask")
+        set(DOXYGEN_PROJECT_NUMBER "${PROJECT_VERSION}")
+        set(DOXYGEN_INPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
+        set(DOXYGEN_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/doc")
+        
+        file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile
+            "PROJECT_NAME           = ${DOXYGEN_PROJECT_NAME}\n"
+            "PROJECT_NUMBER         = ${DOXYGEN_PROJECT_NUMBER}\n"
+            "OUTPUT_DIRECTORY       = ${DOXYGEN_OUTPUT_DIR}\n"
+            "INPUT                  = ${DOXYGEN_INPUT_DIR}\n"
+            "FILE_PATTERNS          = *.hpp;*.h;*.cpp;*.cxx\n"
+            "RECURSIVE              = YES\n"
+            "GENERATE_HTML          = YES\n"
+            "GENERATE_LATEX         = NO\n"
+            "QUIET                  = YES\n"
+        )
+        
+        add_custom_target(doc
+            COMMAND ${DOXYGEN_EXECUTABLE} ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile
+            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+            COMMENT "Generating Doxygen documentation"
+            VERBATIM
+        )
+    endif()
+endif()
 
 # Generate export header
 include(GenerateExportHeader)

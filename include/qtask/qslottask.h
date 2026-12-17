@@ -6,6 +6,23 @@
 
 /**
  * @brief Задача для выполнения слота объекта
+ * 
+ * QSlotTask позволяет выполнить метод объекта (slot) как асинхронную задачу,
+ * наследуясь от QTask. Поддерживает выполнение любых методов с любыми аргументами.
+ * 
+ * @code
+ * class Worker : public QObject {
+ * public:
+ *     QString processData(const QString& input) {
+ *         return input.toUpper();
+ *     }
+ * };
+ * 
+ * Worker worker;
+ * auto task = QSlotTask::createMethod(&worker, &Worker::processData, "hello");
+ * task->start();
+ * QString result = task->waitForResult().toString(); // "HELLO"
+ * @endcode
  */
 class QTASK_EXPORT QSlotTask : public QTask
 {
